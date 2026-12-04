@@ -108,7 +108,8 @@ fn capture(config: PathBuf) -> Result<(), Box<dyn std::error::Error>> {
         })
         .with_url("notifly://localhost/")
         // The window shows only its own page: it never navigates elsewhere or opens other windows.
-        .with_navigation_handler(|url| url.starts_with("notifly://"))
+        // WebView2 cannot load custom schemes, so wry serves the page from http://notifly.localhost/ on Windows.
+        .with_navigation_handler(|url| url.starts_with("notifly://") || url.starts_with("http://notifly.localhost/"))
         .with_new_window_req_handler(|_, _| wry::NewWindowResponse::Deny)
         .with_initialization_script(if cfg!(target_os = "linux") { "window.__nativeRecord = true;" } else { "" })
         .with_ipc_handler(move |request| {

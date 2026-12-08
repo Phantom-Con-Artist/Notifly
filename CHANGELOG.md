@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- Fixes the quick capture window showing up blank on Windows (#13). Thanks @ProfessorPinguino.
+
 ## 1.0.1
 
 - Shorter plugin description (no change in how Notifly works).
